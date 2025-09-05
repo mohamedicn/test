@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا | البسيوني</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e67e22;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+      /* Header Styles */
+header {
+    background-color: var(--primary);
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+    transform: translateY(-100%);
+    animation: slideDown 0.8s ease forwards;
+    transition: all 0.4s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: fadeIn 0.8s ease 0.3s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo i {
+    margin-left: 10px;
+    color: var(--secondary);
+    transition: transform 0.5s ease, color 0.3s ease;
+}
+
+.logo:hover i {
+    transform: rotate(360deg);
+    color: white;
+}
+
+/* زر القائمة الجانبية */
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--secondary);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 1001;
+}
+
+.menu-toggle:hover {
+    background-color: #d35400;
+    transform: scale(1.05);
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 2px 0;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* القائمة الجانبية */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100vh;
+    background-color: var(--primary);
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    transition: right 0.4s ease;
+    padding: 80px 20px 20px;
+    overflow-y: auto;
+}
+
+.sidebar.open {
+    right: 0;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+
+.sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sidebar-nav {
+    list-style: none;
+    margin-top: 2rem;
+}
+
+.sidebar-nav li {
+    margin-bottom: 1rem;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.4s ease;
+}
+
+.sidebar.open .sidebar-nav li {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.sidebar.open .sidebar-nav li:nth-child(1) { transition-delay: 0.1s; }
+.sidebar.open .sidebar-nav li:nth-child(2) { transition-delay: 0.2s; }
+.sidebar.open .sidebar-nav li:nth-child(3) { transition-delay: 0.3s; }
+.sidebar.open .sidebar-nav li:nth-child(4) { transition-delay: 0.4s; }
+.sidebar.open .sidebar-nav li:nth-child(5) { transition-delay: 0.5s; }
+
+.sidebar-nav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 12px 15px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar-nav a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: var(--secondary);
+    transition: right 0.3s ease;
+    z-index: -1;
+}
+
+.sidebar-nav a:hover::before,
+.sidebar-nav a.active::before {
+    right: 0;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    color: white;
+    padding-right: 20px;
+}
+
+.sidebar-cta {
+    margin-top: 2rem;
+    padding: 0 15px;
+}
+
+.sidebar-cta .cta-button {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease 0.6s;
+}
+
+.sidebar.open .sidebar-cta .cta-button {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cta-button {
+    background-color: var(--secondary);
+    color: white;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+.cta-button:hover {
+    background-color: #d35400;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* تأثيرات عند التمرير */
+header.scrolled {
+    padding: 0.6rem 0;
+    background-color: rgba(44, 62, 80, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* إخفاء القائمة الأصلية */
+nav.primary-nav {
+    display: none;
+}
+
+/* تصميم متجاوب */
+@media (max-width: 768px) {
+    .header-content {
+        padding: 0 15px;
+    }
+    
+    .logo {
+        font-size: 1.5rem;
+    }
+    
+    .sidebar {
+        width: 280px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .menu-toggle {
+        display: none;
+    }
+    
+    nav.primary-nav {
+        display: block;
+    }
+    
+    .primary-nav ul {
+        display: flex;
+        list-style: none;
+    }
+    
+    .primary-nav li {
+        margin-left: 1.5rem;
+        opacity: 0;
+        transform: translateY(-10px);
+        animation: navItemFade 0.5s ease forwards;
+    }
+    
+    @keyframes navItemFade {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .primary-nav li:nth-child(1) { animation-delay: 0.4s; }
+    .primary-nav li:nth-child(2) { animation-delay: 0.5s; }
+    .primary-nav li:nth-child(3) { animation-delay: 0.6s; }
+    .primary-nav li:nth-child(4) { animation-delay: 0.7s; }
+    .primary-nav li:nth-child(5) { animation-delay: 0.8s; }
+    
+    .primary-nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        padding: 0.5rem;
+        border-radius: 4px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .primary-nav a::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--secondary);
+        transition: width 0.3s ease;
+    }
+    
+    .primary-nav a:hover::before,
+    .primary-nav a.active::before {
+        width: 100%;
+    }
+    
+    .primary-nav a:hover, 
+    .primary-nav a.active {
+        color: var(--secondary);
+        background-color: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .cta-button.desktop-only {
+        opacity: 0;
+        transform: translateY(-10px);
+        animation: fadeIn 0.6s ease 0.9s forwards;
+    }
+}
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3') center/cover no-repeat;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            animation: heroFadeIn 1.5s ease-out;
+        }
+        
+        @keyframes heroFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .page-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            animation: slideInFromTop 1s ease-out;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            animation: slideInFromBottom 1s ease-out 0.3s both;
+        }
+        
+        .breadcrumb li {
+            margin: 0 0.5rem;
+        }
+        
+        .breadcrumb li a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        .breadcrumb li::after {
+            content: "/";
+            margin-left: 1rem;
+            color: #ccc;
+        }
+        
+        .breadcrumb li:last-child::after {
+            content: "";
+        }
+        
+        @keyframes slideInFromTop {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInFromBottom {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .service-card.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-img {
+            height: 250px;
+            background-color: #ddd;
+            background-position: center;
+            background-size: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-img {
+            transform: scale(1.05);
+        }
+        
+        .service-content {
+            padding: 2rem;
+        }
+        
+        .service-content h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .service-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-features li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+        
+        .service-features li:before {
+            content: "✓";
+            color: var(--secondary);
+            position: absolute;
+            right: 0;
+            font-weight: bold;
+        }
+        
+        .service-price {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 5rem 0;
+            background-color: var(--light);
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            counter-reset: step-counter;
+        }
+        
+        .process-step {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .process-step.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .process-step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .process-step:before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            top: -20px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .process-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin: 1.5rem 0;
+        }
+        
+        .process-step h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* FAQ Section */
+        .faq {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .accordion-item {
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .accordion-item.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .accordion-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        
+        .accordion-header:hover {
+            background-color: #243342;
+        }
+        
+        .accordion-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+        
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+        
+        .accordion-content {
+            background-color: var(--light);
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .accordion-content-inner {
+            padding: 1.5rem;
+        }
+        
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+        }
+        
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1615873968403-89c068edc7e0?ixlib=rb-4.0.3') center/cover no-repeat;
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column p, .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-button {
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+    <div class="header-content">
+        <a href="index.html" class="logo">
+            <i class="fas fa-home"></i>
+            روائع التشطيبات
+        </a>
+        
+        <!-- زر القائمة الجانبية للشاشات الصغيرة -->
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <!-- القائمة الأصلية للشاشات الكبيرة -->
+        <nav class="primary-nav">
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">من نحن</a></li>
+                <li><a href="services.html">خدماتنا</a></li>
+                <li><a href="projects.html">مشاريعنا</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+        </nav>
+        
+        <button class="cta-button desktop-only">طلب استشارة مجانية</button>
+    </div>
+    
+    <!-- القائمة الجانبية -->
+    <div class="sidebar">
+        <nav>
+            <ul class="sidebar-nav">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">من نحن</a></li>
+                <li><a href="services.html">خدماتنا</a></li>
+                <li><a href="projects.html">مشاريعنا</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+        </nav>
+        <div class="sidebar-cta">
+            <button class="cta-button">طلب استشارة مجانية</button>
+        </div>
+    </div>
+    
+    <!-- overlay للخلفية -->
+    <div class="sidebar-overlay"></div>
+</header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>خدماتنا</h1>
+            <ul class="breadcrumb">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li>خدماتنا</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">خدماتنا المتكاملة</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3')"></div>
+                    <div class="service-content">
+                        <h3>تشطيب المطابخ</h3>
+                        <p>نقدم حلولاً متكاملة لتشطيب وتجديد المطابخ باستخدام أحدث التصاميم وأجود المواد.</p>
+                        <ul class="service-features">
+                            <li>تركيب خزانات مطابخ مخصصة</li>
+                            <li>تركيب أسطح عمل من الكوارتز والجرانيت</li>
+                            <li>تركيب أجهزة مطبخ عالية الجودة</li>
+                            <li>إضاءة متخصصة للمطابخ</li>
+                            <li>تصميم عملي وجمالي</li>
+                        </ul>
+                        <div class="service-price">تبدأ الأسعار من 000 جنيه</div>
+                        <button class="cta-button">اطلب الخدمة</button>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1631889992022-7cf37f3e7fcd?ixlib=rb-4.0.3')"></div>
+                    <div class="service-content">
+                        <h3>تشطيب الحمامات</h3>
+                        <p>تصميم وتنفيذ حمامات فاخرة تجمع بين الجمال والوظيفية بأعلى معايير الجودة.</p>
+                        <ul class="service-features">
+                            <li>تركيب بلاط وأرضيات عالية الجودة</li>
+                            <li>تركيب أطقم حمامات فاخرة</li>
+                            <li>أنظمة تخزين ذكية</li>
+                            <li>تجهيزات الإضاءة والتهوية</li>
+                            <li>تصميم ديكور متكامل</li>
+                        </ul>
+                        <div class="service-price">تبدأ الأسعار من 000 جنيه</div>
+                        <button class="cta-button">اطلب الخدمة</button>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1615873968403-89c068edc7e0?ixlib=rb-4.0.3')"></div>
+                    <div class="service-content">
+                        <h3>تشطيب الشقق الكامل</h3>
+                        <p>خدمة تشطيب متكاملة للشقق تشمل جميع مراحل البناء من التأسيس حتى التسليم.</p>
+                        <ul class="service-features">
+                            <li>أعمال الكهرباء والسباكة</li>
+                            <li>أعمال البلاط والسيراميك</li>
+                            <li>أعمال الدهان والديكور</li>
+                            <li>تركيب الأبواب والنوافذ</li>
+                            <li>تشطيب الأرضيات والأسقف</li>
+                        </ul>
+                        <div class="service-price">تبدأ الأسعار من 000 جنيه</div>
+                        <button class="cta-button">اطلب الخدمة</button>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1540518614846-7eded433c457?ixlib=rb-4.0.3')"></div>
+                    <div class="service-content">
+                        <h3>تشطيب الواجهات والديكور الخارجي</h3>
+                        <p>تصميم وتنفيذ واجهات مباني وديكورات خارجية مبتكرة تزيد من جمال وقيمة العقار.</p>
+                        <ul class="service-features">
+                            <li>تركيب واجهات حجرية وكلادينج</li>
+                            <li>تصميم وتنفيذ ديكورات خارجية</li>
+                            <li>أعمال Landscape وتنسيق حدائق</li>
+                            <li>تركيب إضاءة خارجية</li>
+                            <li>أعمال العزل المائي والحراري</li>
+                        </ul>
+                        <div class="service-price">تبدأ الأسعار من 000 جنيه</div>
+                        <button class="cta-button">اطلب الخدمة</button>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3')"></div>
+                    <div class="service-content">
+                        <h3>الأرضيات والأسقف</h3>
+                        <p>تركيب جميع أنواع الأرضيات والأسقف بأجود الخامات وأحدث التصاميم.</p>
+                        <ul class="service-features">
+                            <li>تركيب أرضيات سيراميك وبورسلين</li>
+                            <li>تركيب أرضيات باركيه وخشب</li>
+                            <li>تركيب أرضيات رخامية فاخرة</li>
+                            <li>تصميم وتنفيذ أسقف جبسية</li>
+                            <li>تركيب أسقف معدنية وpvc</li>
+                        </ul>
+                        <div class="service-price">تبدأ الأسعار من 000 جنيه</div>
+                        <button class="cta-button">اطلب الخدمة</button>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1493663284031-b7e3aaa4c4b1?ixlib=rb-4.0.3')"></div>
+                    <div class="service-content">
+                        <h3>الدهانات والديكور الداخلي</h3>
+                        <p>خدمات متكاملة للدهانات والديكور الداخلي بأحدث الألوان والتصاميم العصرية.</p>
+                        <ul class="service-features">
+                            <li>خدمات الدهان بأنواعه المختلفة</li>
+                            <li>تنفيذ ديكورات حائطية مبتكرة</li>
+                            <li>أعمال الجبس بورد والديكورات الجبسية</li>
+                            <li>تركيب ورق جدران عالي الجودة</li>
+                            <li>استشارات ألوان وتصميم داخلي</li>
+                        </ul>
+                        <div class="service-price">تبدأ الأسعار من 000 جنيه</div>
+                        <button class="cta-button">اطلب الخدمة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <h2 class="section-title">كيفية تقديم الخدمة</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="process-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>الاستشارة</h3>
+                    <p>نبدأ بلقاء مع العميل لفهم احتياجاته وتوقعاته وميزانيته لتقديم الحلول المناسبة.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="process-icon">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h3>التصميم</h3>
+                    <p>نقوم بإعداد التصاميم والمخططات التفصيلية ونعرضها على العمليل للموافقة عليها.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="process-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>العقد</h3>
+                    <p>نوقع عقدًا واضحًا يحدد جميع التفاصيل والتكاليف والجدول الزمني للتنفيذ.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="process-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>التنفيذ</h3>
+                    <p>نفذ المشروع باحترافية عالية مع الالتزام بمعايير الجودة والمواعيد المتفق عليها.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">أسئلة شائعة</h2>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>ما هي مدة تنفيذ مشروع تشطيب شقة متوسطة؟</h3>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>مدة تنفيذ مشروع تشطيب شقة متوسطة المساحة (120-150 م²) تتراوح بين 45 إلى 60 يومًا عمل، depending on the complexity of the design and the materials used. We provide a detailed timeline at the beginning of each project.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>هل تقدمون ضمانًا على الأعمال المنفذة؟</h3>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>نعم، نقدم ضمانًا لمدة 3 سنوات على جميع الأعمال المنفذة، وضمانًا لمدة سنة على الدهانات والأعمال الفنيه. كما نقدم خدمة ما بعد البيع وصيانة دورية للتأكد من استمرار جودة العمل.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>هل يمكنني اختيار المواد بنفسي؟</h3>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>بالطبع، نحن نقدم للعميل حرية اختيار المواد والتصاميم التي تناسبه، كما أن لدينا فريق استشاري يساعدك في اختيار الأنسب من حيث الجودة والسعر والتناسق مع التصميم العام.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h3>ما هي أنظمة الدفع المتاحة؟</h3>
+                        <span class="accordion-icon"><i class="fas fa-chevron-down"></i></span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>نقدم أنظمة دفع مرنة تناسب عملائنا، حيث يمكن الدفع على عدة أقساط مرتبطة بمراحل التنفيذ. نحن نقبل الدفع النقدي والتحويل البنكي وبطاقات الائتمان.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>مستعد لبدء مشروعك؟</h2>
+                <p>اتصل بنا اليوم للحصول على استشارة مجانية وتقدير سعر دقيق لمشروعك</p>
+                <button class="cta-button">احصل على استشارة مجانية</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>البسيوني</h3>
+                    <p>تحويل الشقق إلى منازل أحلام مع خدمات التشطيب المتميزة والحرفية الاستثنائية.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>خدماتنا</h3>
+                    <ul>
+                        <li><a href="#">تشطيب المطابخ</a></li>
+                        <li><a href="#">تشطيب الحمامات</a></li>
+                        <li><a href="#">تشطيب الشقق الكامل</a></li>
+                        <li><a href="#">الواجهات والديكور الخارجي</a></li>
+                        <li><a href="#">الدهانات والديكور الداخلي</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 111111111111111</p>
+                    <p><i class="fas fa-phone"></i> 111111111111111</p>
+                    <p><i class="fas fa-envelope"></i> 111111111111111</p>
+                    <p><i class="fas fa-clock"></i> 111111111111111</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>النشرة البريدية</h3>
+                    <p>اشترك في نشرتنا الإخبارية لنصائح التصميم والعروض الحصرية.</p>
+                    <form>
+                        <input type="email" placeholder="بريدك الإلكتروني" style="padding: 0.7rem; width: 100%; margin-bottom: 0.5rem; border-radius: 4px; border: none;">
+                        <button class="cta-button" style="width: 100%;">اشتراك</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 البسيوني. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.service-card, .process-step, .accordion-item');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('animated');
+                        }, 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+            
+            // Accordion functionality
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const item = header.parentElement;
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Button hover effect
+            const buttons = document.querySelectorAll('.cta-button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+    
+    // فتح وإغلاق القائمة الجانبية
+    menuToggle.addEventListener('click', function() {
+        this.classList.toggle('active');
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('active');
+        document.body.style.overflow = sidebar.classList.contains('open') ? 'hidden' : '';
+    });
+    
+    // إغلاق القائمة عند النقر على overlay
+    overlay.addEventListener('click', function() {
+        menuToggle.classList.remove('active');
+        sidebar.classList.remove('open');
+        this.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+    
+    // إغلاق القائمة عند النقر على رابط
+    sidebarLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            menuToggle.classList.remove('active');
+            sidebar.classList.remove('open');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    });
+    
+    // تأثير التمرير على الهيدر
+    window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+});
+    </script>
+</body>
+</html>
